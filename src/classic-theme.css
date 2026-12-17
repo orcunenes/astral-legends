@@ -1,0 +1,193 @@
+.panel {
+  position: relative;
+  border: 3px solid #4f3523;
+  background: linear-gradient(135deg, #1c100aee, #3b2416f5 55%, #130a06f5);
+  box-shadow:
+    0 0 0 2px #17100b,
+    0 20px 70px #000d,
+    inset 0 0 80px #0008;
+}
+.panel:before,
+.panel:after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  width: 36px;
+  height: 36px;
+  border-top: 3px solid #d09b4d;
+  pointer-events: none;
+}
+.panel:before {
+  left: 0;
+  border-left: 3px solid #d09b4d;
+}
+.panel:after {
+  right: 0;
+  border-right: 3px solid #d09b4d;
+}
+.section-head {
+  height: 62px;
+  margin: -32px -28px 20px;
+  padding: 8px 28px 0;
+  align-items: center;
+  background: linear-gradient(180deg, #8b3024, #461512 62%, #260d0b);
+  border-bottom: 3px solid #8b673a;
+  box-shadow:
+    0 5px 12px #000a,
+    inset 0 1px #dc806755;
+}
+.section-head h1 {
+  margin: 2px 0;
+  color: #ffe5aa;
+  text-shadow: 0 2px 3px #000;
+}
+.section-head small {
+  color: #d8aa6a;
+}
+.section-head > div:last-child,
+.section-head > button {
+  margin-top: -3px;
+}
+.growth-tabs,
+.character-tabs,
+.forge-tabs,
+.event-tabs {
+  border-color: #61442d;
+}
+.growth-tabs button,
+.character-tabs button {
+  background: linear-gradient(#563225, #29150e);
+  border: 1px solid #75543a;
+  color: #cbb08d;
+}
+.growth-tabs button.active,
+.character-tabs button.active {
+  background: linear-gradient(#c17a0c, #6f3702);
+  border-color: #e0ad55;
+  color: #fff0be;
+  box-shadow: inset 0 0 15px #ffcf6955;
+}
+.system-focus,
+.hero-layout,
+.social-grid section,
+.timeline,
+.daily,
+.leaderboard,
+.dungeon-cards article,
+.stats,
+.item-card {
+  background-color: #1d100a;
+  border-color: #65462e;
+}
+.paperdoll {
+  background: radial-gradient(circle at 50% 38%, #295031, #101d14 48%, #080a07 76%);
+  border: 2px solid #745337;
+}
+.paperdoll:before {
+  border-color: #d7ad5433;
+  box-shadow:
+    0 0 45px #f4b84d22,
+    inset 0 0 35px #b9863722;
+}
+.stats,
+.inventory {
+  color: #ead7bd;
+}
+.stats p,
+.friend,
+.event-row,
+.leaderboard p {
+  border-color: #60432c;
+}
+.stats button,
+.item-card button,
+.daily button,
+.dungeon-cards button,
+.event-row button,
+.social button {
+  border: 1px solid #c45624;
+  background: linear-gradient(#a63712, #611507);
+  color: #ffe0ae;
+  box-shadow: inset 0 1px #ef7b4d55;
+}
+.bag button {
+  background: radial-gradient(circle at 42% 35%, #3b2b20, #0d0907 72%);
+  border-color: #5e4836;
+}
+.unlock {
+  background: #21150e;
+  border-color: #766044;
+  color: #d3bea0;
+}
+.item-card {
+  background: #160c08;
+}
+.milestones div {
+  background: #21130d;
+  border-color: #61462f;
+}
+.milestones .reached {
+  border-color: #d7a84e;
+  color: #ffe5a7;
+}
+.level-track i,
+.guild-bar {
+  background: #120805;
+}
+.level-track i span,
+.guild-bar span {
+  background: linear-gradient(90deg, #c57c0b, #f1c75c);
+}
+.gold-button {
+  border-color: #f0bd58;
+  background: linear-gradient(#b7710b, #613000);
+  color: #fff0b8;
+}
+.red-button {
+  box-shadow:
+    inset 0 1px #f1835055,
+    0 3px 6px #0008;
+}
+.reset,
+.energy {
+  background: #24150d;
+  border-color: #735139;
+  color: #f2c96f;
+}
+.social-grid {
+  gap: 10px;
+}
+.social-grid section {
+  background: linear-gradient(#2c1a11, #160d09);
+  border: 1px solid #67482f;
+}
+.chat,
+.social input {
+  background: #110a07;
+  border-color: #67482f;
+}
+.dungeon-cards article {
+  background: linear-gradient(#2f1c12, #170d08);
+  border-color: #69492f;
+}
+.activity-board article,
+.farm-plots article,
+.formation-screen aside,
+.unit-skills article {
+  box-shadow: inset 0 0 18px #0007;
+}
+.realm-suite,
+.soldier-system,
+.mount-system,
+.astral-system {
+  box-shadow:
+    0 8px 25px #000b,
+    inset 0 0 55px #0008;
+}
+@media (max-width: 1200px) {
+  .section-head {
+    margin-left: -16px;
+    margin-right: -16px;
+  }
+}

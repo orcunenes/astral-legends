@@ -1,0 +1,1257 @@
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=MedievalSharp&display=swap");
+
+:root {
+  --v32-ink: #070b13;
+  --v32-panel: #101725;
+  --v32-panel-2: #171f2e;
+  --v32-line: #8e6c34;
+  --v32-gold: #e8bd62;
+  --v32-blue: #67c9ff;
+  --v32-red: #8f241d;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background: #05070d;
+}
+button {
+  font-family: "Cinzel", Georgia, serif;
+}
+h1,
+h2,
+h3,
+.brand b,
+.town-title h1,
+.section-head h1 {
+  font-family: "Cinzel", Georgia, serif;
+}
+.game-shell {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  min-height: 620px;
+  overflow: hidden;
+  background: #070b13;
+  color: #e9e1d2;
+}
+.topbar {
+  position: relative;
+  z-index: 80;
+  height: 64px;
+  padding: 0 16px;
+  display: grid;
+  grid-template-columns: 165px 360px 1fr auto auto;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(180deg, #152641 0%, #09111f 100%);
+  border-bottom: 2px solid #b1843e;
+  box-shadow: 0 5px 20px #000b;
+}
+.brand {
+  height: 58px;
+  width: 155px;
+  padding: 4px 8px;
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  background: none;
+  border: 0;
+  color: #fff;
+  text-align: left;
+}
+.brand > span {
+  position: static;
+  grid-row: 1/3;
+  align-self: center;
+  color: #80d7ff;
+  font-size: 24px;
+}
+.brand > b {
+  position: static;
+  font: 15px Georgia;
+  letter-spacing: 0.08em;
+}
+.brand > small {
+  position: static;
+  grid-column: 2;
+  font-size: 7px;
+  color: #d7b66d;
+  letter-spacing: 0.13em;
+  white-space: nowrap;
+}
+.profile {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.portrait {
+  width: 54px;
+  height: 54px;
+  flex: none;
+  border: 2px solid #c89c48;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #080d17;
+}
+.portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.portrait i {
+  right: -1px;
+  top: -1px;
+  width: 20px;
+  height: 20px;
+  line-height: 18px;
+  font-size: 10px;
+}
+.topbar .hero-bars {
+  min-width: 0;
+  width: 285px;
+}
+.topbar .hero-bars > b {
+  font: 18px Georgia;
+  color: #f4d787;
+}
+.topbar .hero-bars > span {
+  font-size: 9px;
+  color: #c2cad6;
+}
+.health-line,
+.rage-line {
+  height: 6px !important;
+  margin: 2px 0 !important;
+  border: 1px solid #5b4635 !important;
+}
+.xp {
+  left: 214px;
+  bottom: 0;
+  width: 260px;
+  height: 4px;
+}
+.xp small {
+  font-size: 6px;
+}
+.currencies {
+  justify-self: end;
+  display: flex;
+  gap: 6px;
+}
+.currencies span {
+  min-width: 86px;
+  padding: 8px 10px;
+  font-size: 11px;
+  background: #0b1321;
+  border: 1px solid #253752;
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+}
+.audio-controls button,
+.mail {
+  width: 38px;
+  height: 38px;
+  border: 1px solid #33445f;
+  border-radius: 50%;
+  background: #0b1322;
+  color: #dcecff;
+}
+.audio-controls svg,
+.mail svg {
+  width: 18px;
+}
+.mail i {
+  font-size: 9px;
+}
+.notice {
+  position: absolute;
+  z-index: 70;
+  left: 8px;
+  top: 69px;
+  width: 270px;
+  height: 27px;
+  padding: 0 9px;
+  border: 1px solid #35506b;
+  background: #07111ddb;
+  color: #74ef9f;
+  font-size: 10px;
+  box-shadow: 0 5px 13px #0009;
+}
+.notice button {
+  font-size: 15px;
+}
+footer {
+  position: absolute;
+  z-index: 90;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 20px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  background: #050913;
+  border-top: 1px solid #293444;
+  color: #7c8797;
+  font-size: 8px;
+}
+footer button {
+  margin-left: auto;
+  border: 0;
+  background: none;
+  color: #687384;
+  font-size: 8px;
+}
+
+.main-nav {
+  position: fixed;
+  z-index: 75;
+  left: 50%;
+  right: auto;
+  bottom: 20px;
+  transform: translateX(-50%);
+  width: min(1000px, calc(100vw - 300px));
+  max-width: none;
+  height: 66px;
+  padding: 4px 8px;
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  overflow: visible;
+  background: linear-gradient(180deg, #111926f2, #070b12f7);
+  border: 1px solid #9d793e;
+  border-bottom: 0;
+  clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 16px, 100% 100%, 0 100%, 0 16px);
+  box-shadow: 0 -6px 24px #000b;
+}
+.main-nav button {
+  position: relative;
+  flex: 1 1 0;
+  width: auto;
+  min-width: 54px;
+  height: 57px;
+  padding: 5px 2px 2px;
+  border: 1px solid transparent !important;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #1c2635, #0d131d) !important;
+  color: #b8c0cc !important;
+  filter: none;
+  box-shadow: none !important;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    transform 0.15s,
+    color 0.15s;
+}
+.main-nav button svg {
+  display: block;
+  width: 25px;
+  height: 25px;
+  margin: 0 auto 3px;
+  stroke-width: 1.6;
+  color: #d7ae59;
+  filter: none;
+  animation: none !important;
+}
+.main-nav .menu-symbol {
+  display: block;
+  width: 43px;
+  height: 43px;
+  margin: -2px auto -4px;
+  background-image: url("/assets/v33/menu-symbol-atlas.png");
+  background-repeat: no-repeat;
+  background-size: 400% 400%;
+  border-radius: 50%;
+  filter: drop-shadow(0 2px 2px #000) drop-shadow(0 0 4px #d79c3a66);
+  transition:
+    filter 0.16s ease,
+    transform 0.16s ease;
+}
+.main-nav button:hover:not(:disabled) .menu-symbol,
+.main-nav button.active .menu-symbol {
+  transform: scale(1.08);
+  filter: drop-shadow(0 2px 2px #000) drop-shadow(0 0 9px #ffd05d);
+}
+.main-nav button span {
+  display: block;
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-size: 8px;
+  font-weight: 600;
+  line-height: 12px;
+  text-shadow: none;
+}
+.main-nav button:hover:not(:disabled),
+.main-nav button.active {
+  transform: translateY(-3px);
+  border-color: #dfb45b !important;
+  background: linear-gradient(180deg, #4a3218, #171a22) !important;
+  color: #fff3cf !important;
+  filter: none;
+}
+.main-nav button:disabled {
+  opacity: 0.4;
+  filter: grayscale(1);
+}
+.main-nav .unlock-level {
+  position: absolute;
+  right: 2px;
+  top: 2px;
+  padding: 1px 3px;
+  border-radius: 2px;
+  background: #541713;
+  color: #ffbc94;
+  font-size: 7px;
+}
+
+.game-shell > .panel {
+  position: absolute;
+  inset: 64px 0 20px;
+  height: auto;
+  min-height: 0;
+  padding: 8px 14px 72px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 0, #24324b66, transparent 36%),
+    linear-gradient(135deg, #111825 0%, #090e17 70%);
+  border: 0;
+  box-shadow:
+    inset 0 0 0 1px #8f6e34,
+    inset 0 0 40px #000;
+}
+.game-shell > .panel:before,
+.game-shell > .panel:after {
+  display: none;
+}
+.game-shell > .panel {
+  border: 1px solid transparent !important;
+  border-image-source: url("/assets/v33/fantasy-frame-9slice.png") !important;
+  border-image-slice: 145 !important;
+  border-image-width: 8px !important;
+  border-image-repeat: stretch !important;
+}
+.section-head {
+  height: 58px;
+  margin: 0;
+  padding: 7px 16px;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(90deg, #621b17, #2b1012 62%, #0f1420);
+  border: 1px solid #9d7034;
+  box-shadow:
+    inset 0 -2px #170909,
+    0 4px 10px #0008;
+}
+.section-head small {
+  font-size: 8px;
+  letter-spacing: 0.18em;
+  color: #e4b662;
+}
+.section-head h1 {
+  margin: 2px 0 0;
+  font: 25px Georgia;
+  color: #fff0bf;
+}
+.section-head h1 em {
+  font: 11px Arial;
+  color: #71d8ff;
+}
+.gold-button,
+.red-button {
+  min-height: 34px;
+  padding: 7px 14px !important;
+  font-size: 11px !important;
+}
+
+.town {
+  position: absolute;
+  inset: 64px 0 20px;
+  height: auto;
+  min-height: 0;
+  overflow: hidden;
+  background: #6ea6c4;
+}
+.pixi-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+.pixi-scene canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+.pixi-battle {
+  z-index: 2;
+}
+.town .iso-scene {
+  inset: -2%;
+  width: 104%;
+  height: 104%;
+  animation: none;
+}
+.town .iso-scene:before {
+  opacity: 0.18;
+  animation: waterGleam 7s ease-in-out infinite alternate;
+}
+.town .iso-scene:after {
+  animation: citySunSweep 14s ease-in-out infinite;
+}
+.town-title {
+  top: 12px;
+  width: 260px;
+  padding: 7px 12px;
+  background: #07111bd6;
+  border: 1px solid #9d7a42;
+}
+.town-title small {
+  font-size: 7px;
+}
+.town-title h1 {
+  margin: 0;
+  font-size: 24px;
+  letter-spacing: 0.15em;
+}
+.town-title p {
+  display: none;
+}
+.quest-tracker {
+  left: 8px;
+  top: 120px;
+  width: 232px;
+  padding: 10px;
+  background: #07111dda;
+  border-left: 2px solid #58c8ff;
+}
+.quest-tracker h3 {
+  font-size: 8px;
+}
+.quest-tracker p {
+  margin: 5px 0;
+  padding: 5px 0;
+  font-size: 10px;
+}
+.mini-agenda {
+  right: 10px;
+  bottom: 86px;
+  width: 174px;
+  padding: 9px;
+  background: #10151de8;
+  border: 1px solid #b3853f;
+}
+.mini-agenda h3 {
+  font-size: 8px;
+}
+.mini-agenda b,
+.mini-agenda span {
+  font-size: 9px;
+}
+.city-actions {
+  right: 10px;
+  top: 18px;
+  gap: 4px;
+}
+.city-actions button {
+  width: 58px;
+  height: 57px;
+  border: 1px solid #a77a37;
+  border-radius: 4px;
+  background: #0a111be8;
+  box-shadow: 0 4px 8px #0008;
+}
+.city-actions button svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+  margin: auto;
+  color: #e8bd62;
+  stroke-width: 1.7;
+}
+.city-actions button span {
+  font-size: 8px;
+}
+.city-actions button:hover {
+  transform: translateX(-4px);
+  background: #4a2715;
+  filter: none;
+}
+.city-actions button em {
+  right: -1px;
+  top: -1px;
+  font-size: 7px;
+}
+.building {
+  padding: 4px 7px;
+  border: 1px solid #ab853f !important;
+  border-radius: 2px !important;
+  background: #080e16db !important;
+  box-shadow: 0 4px 8px #000b !important;
+  transform: none !important;
+}
+.building i {
+  display: none;
+}
+.building b {
+  font-size: 10px;
+}
+.building small {
+  font-size: 7px;
+  color: #72d5ff;
+}
+.building:hover {
+  border-color: #ffe48b !important;
+  background: #402814e8 !important;
+  box-shadow:
+    0 0 0 2px #ffe36d66,
+    0 0 20px #ffe36d !important;
+}
+.world-chat {
+  left: 8px;
+  bottom: 26px;
+  width: 300px;
+  padding: 5px 7px;
+  background: #080b0fd9;
+  font-size: 9px;
+}
+.world-chat p {
+  margin: 2px;
+}
+.world-chat span {
+  font-size: 8px;
+}
+.cloud-layer {
+  opacity: 0.22;
+}
+.spark-field i {
+  width: 2px;
+  height: 2px;
+}
+
+.character-tabs {
+  height: 38px;
+  margin: 5px 0;
+  display: flex;
+  gap: 3px;
+  overflow: hidden;
+  background: #0a0e16;
+  border: 1px solid #5f4930;
+}
+.character-tabs button {
+  flex: 1;
+  min-width: 0;
+  padding: 4px;
+  border: 0;
+  border-right: 1px solid #493724;
+  background: #161c27;
+  color: #afa89d;
+  font-size: 9px;
+}
+.character-tabs button.active {
+  background: linear-gradient(#9b5a12, #4b230b);
+  color: #fff1c9;
+}
+.hero-layout {
+  height: calc(100vh - 280px);
+  min-height: 400px;
+  display: grid;
+  grid-template-columns: 43% 18% 39%;
+  gap: 6px;
+}
+.paperdoll,
+.stats,
+.inventory {
+  min-width: 0;
+  border: 1px solid transparent;
+  background: #0d121bd9;
+  box-shadow: inset 0 0 24px #000;
+  border-image: url("/assets/v33/fantasy-frame-9slice.png") 145 / 5px stretch;
+}
+.paperdoll {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 55%, #214e6477 0, #0a111b 62%);
+}
+.paperdoll:before,
+.paperdoll:after {
+  display: none;
+}
+.fixed-class {
+  z-index: 8;
+  top: 7px;
+}
+.fixed-class b {
+  font-size: 13px;
+}
+.fixed-class small {
+  font-size: 8px;
+}
+.hero-art {
+  position: absolute !important;
+  z-index: 2 !important;
+  inset: 36px 65px 10px !important;
+  width: auto !important;
+  height: auto !important;
+  transform: none !important;
+  perspective: none !important;
+}
+.hero-rune-ring {
+  width: 270px !important;
+  height: 270px !important;
+  left: 50% !important;
+  top: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  opacity: 0.34;
+}
+.hero-aura {
+  inset: 16% !important;
+}
+.hero-platform {
+  bottom: 2% !important;
+}
+.three-character {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.three-character canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+.inventory-knight {
+  z-index: 5;
+  inset: 0 !important;
+}
+.hero-petals {
+  z-index: 6;
+}
+.hero-spark {
+  display: none;
+}
+.gear-grid {
+  position: absolute;
+  z-index: 9;
+  inset: 39px 8px 8px;
+  display: grid;
+  grid-template-columns: 55px 1fr 55px;
+  grid-template-rows: repeat(4, 1fr);
+  grid-template-areas: "helmet . necklace" "weapon . relic" "armor . ring" "gloves . boots";
+  gap: 4px;
+}
+.gear {
+  width: 55px;
+  height: 55px;
+  padding: 2px;
+  border: 1px solid #83643a !important;
+  border-radius: 2px !important;
+  background: #0b111cee !important;
+  box-shadow: 0 3px 8px #000 !important;
+}
+.gear small {
+  font-size: 7px;
+}
+.gear > b {
+  font-size: 18px;
+}
+.gear i {
+  font-size: 6px;
+}
+.stats {
+  padding: 9px;
+}
+.stats h3,
+.inventory h3 {
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  color: #e6b85c;
+}
+.stats p {
+  margin: 0;
+  padding: 9px 4px;
+  border-bottom: 1px solid #3e352d;
+  font-size: 11px;
+}
+.stats p b {
+  font-size: 13px;
+}
+.stats button {
+  width: 100%;
+  margin-top: 10px;
+  padding: 7px;
+}
+.inventory {
+  padding: 8px;
+}
+.inventory-head {
+  height: 23px;
+}
+.bag {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(42px, 1fr));
+  gap: 4px;
+}
+.bag button {
+  aspect-ratio: 1;
+  min-width: 0;
+  border: 1px solid #665034 !important;
+  border-radius: 3px;
+  background: linear-gradient(145deg, #1b2029, #090c12) !important;
+  box-shadow: inset 0 0 9px #000 !important;
+}
+.bag button:after {
+  display: none;
+}
+.bag .item-sprite {
+  width: 100%;
+  height: 100%;
+}
+.bag small {
+  font-size: 7px;
+}
+.unlock {
+  margin-top: 5px !important;
+  padding: 6px !important;
+  font-size: 9px !important;
+}
+.item-card {
+  right: 8px;
+  bottom: 36px;
+  width: 210px;
+  padding: 8px;
+  font-size: 9px;
+}
+.suite-hero {
+  position: relative;
+  overflow: hidden;
+}
+.suite-hero > img,
+.suite-wings {
+  display: none !important;
+}
+.suite-knight {
+  inset: 0 0 55px;
+}
+.suite-hero > b,
+.suite-hero > span,
+.suite-xp {
+  position: relative;
+  z-index: 4;
+}
+
+.campaign {
+  padding-bottom: 20px !important;
+}
+.campaign .section-head {
+  height: 54px;
+}
+.campaign .battlefield {
+  height: calc(100vh - 172px);
+  min-height: 420px;
+  margin-top: 5px;
+  border: 1px solid transparent;
+  border-image: url("/assets/v33/fantasy-frame-9slice.png") 145 / 6px stretch;
+  animation: none;
+  background-size: cover;
+  background-position: center;
+}
+.battlefield .model-fighter,
+.battlefield .model-guardian {
+  animation: none !important;
+  filter: none !important;
+  transform: none !important;
+}
+.battlefield .model-fighter .three-character,
+.battlefield .model-guardian .three-character {
+  z-index: 3;
+}
+.battlefield .fighter.ally {
+  left: 4%;
+  top: auto !important;
+  bottom: -2%;
+  width: 250px;
+  height: 330px;
+}
+.battlefield .battle-guardian {
+  left: 24%;
+  bottom: 6%;
+  width: 210px;
+  height: 300px;
+}
+.battlefield .fighter.enemy {
+  right: 7%;
+  top: auto !important;
+  bottom: 0;
+  width: 350px;
+  height: 370px;
+}
+.battlefield .fighter b,
+.battlefield .fighter i,
+.battle-guardian b,
+.battle-guardian small {
+  z-index: 8;
+}
+.battlefield .fighter.ally b {
+  bottom: 30px;
+}
+.battlefield .fighter.ally > i {
+  bottom: 14px;
+}
+.battlefield .fighter.enemy b {
+  bottom: 28px;
+  font-size: 16px;
+}
+.battlefield .model-fighter:after {
+  display: none !important;
+}
+.battlefield .boss-aura {
+  inset: 22% 6% 6%;
+  opacity: 0.55;
+}
+.battlefield .boss-sigil {
+  bottom: 1%;
+}
+.boss-hud {
+  top: 12px;
+  right: 20px;
+  width: 53%;
+  height: 63px;
+  padding: 7px 65px;
+}
+.boss-hud > div {
+  height: 20px;
+}
+.boss-hud > div b {
+  font-size: 14px;
+}
+.boss-hud em {
+  font-size: 13px;
+}
+.boss-hud span {
+  top: 34px;
+}
+.auto-banner {
+  top: 102px;
+  padding: 6px 18px;
+  font-size: 13px;
+}
+.combat-log {
+  left: 1%;
+  top: 17px;
+  transform: none;
+  width: 250px;
+  text-align: left;
+  font-size: 8px;
+}
+.battle-status {
+  left: 25%;
+  right: 46%;
+  bottom: 2%;
+  gap: 6px;
+}
+.sylph-meter {
+  width: 104px;
+  height: 76px;
+  padding-top: 49px;
+  font-size: 8px;
+}
+.sylph-meter > .game-symbol {
+  left: 30px;
+  width: 44px;
+  height: 44px;
+}
+.hero-bars > div {
+  height: 19px;
+  margin: 2px;
+}
+.hero-bars b {
+  font-size: 9px;
+}
+.battlefield .skills {
+  right: 2%;
+  bottom: 2%;
+  gap: 5px;
+}
+.battlefield .skills button {
+  width: 62px;
+  height: 62px;
+  border-width: 3px;
+}
+.battlefield .skills button:before {
+  display: none;
+}
+.battlefield .skills small {
+  font-size: 8px;
+}
+.afk-toggle {
+  right: 2%;
+  bottom: 18%;
+  width: 48px;
+  height: 48px;
+  font-size: 10px;
+}
+.skill-callout {
+  top: 20%;
+  font-size: 26px;
+}
+.battle-particles i {
+  animation-duration: 7s;
+}
+
+.battle-result {
+  position: relative;
+  height: calc(100vh - 172px);
+  min-height: 420px;
+  margin-top: 5px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 48% 52%;
+  background:
+    radial-gradient(circle at 28% 45%, #f5c85b40, transparent 30%),
+    linear-gradient(110deg, #111d2c, #070b12 56%, #23130d);
+  border: 1px solid transparent;
+  border-image: url("/assets/v33/fantasy-frame-9slice.png") 145 / 6px stretch;
+}
+.battle-result:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 45%, #e3b75513 46% 47%, transparent 48%);
+}
+.result-rays {
+  position: absolute;
+  left: 4%;
+  top: 8%;
+  width: 42%;
+  height: 78%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, #ffd76922 0 8deg, transparent 9deg 19deg);
+  animation: resultSpin 28s linear infinite;
+}
+.result-knight {
+  position: relative !important;
+  z-index: 2;
+  inset: auto !important;
+  width: 100%;
+  height: 100%;
+}
+.battle-result > section {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 34px 54px 34px 18px;
+}
+.battle-result > section > small {
+  color: #e4b960;
+  font-size: 10px;
+  letter-spacing: 0.24em;
+}
+.battle-result h2 {
+  margin: 2px 0;
+  font: 54px Georgia;
+  color: #fff0bc;
+  text-shadow: 0 4px 14px #000;
+}
+.result-grade {
+  position: absolute;
+  right: 55px;
+  top: 48px;
+  font: italic 84px Georgia;
+  color: #ffce50;
+  text-shadow: 0 0 28px #ff9d26;
+}
+.result-rewards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 16px 0;
+}
+.result-rewards article {
+  height: 70px;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #0d131dde;
+  border: 1px solid #6e5433;
+}
+.result-rewards i {
+  position: relative;
+  inset: auto;
+  width: 48px;
+  height: 48px;
+  flex: none;
+}
+.result-rewards svg {
+  width: 36px;
+  color: #efbe58;
+}
+.result-rewards b,
+.result-rewards small {
+  display: block;
+}
+.result-rewards b {
+  font-size: 11px;
+}
+.result-rewards small {
+  font-size: 8px;
+  color: #9eabb9;
+}
+.result-actions {
+  display: flex;
+  gap: 8px;
+}
+.result-actions button {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #c18c3e;
+  background: linear-gradient(#813319, #3e130d);
+  color: #ffe6b1;
+  font-weight: 700;
+}
+@keyframes resultSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.growth,
+.forge-page,
+.hero-page,
+.guild-system,
+.arena-system {
+  overflow: hidden;
+}
+.system-subnav,
+.mount-subnav,
+.forge-tabs,
+.guild-tabs,
+.arena-tabs {
+  min-height: 38px;
+  padding: 4px !important;
+  gap: 3px;
+  background: #121824 !important;
+  border-bottom: 1px solid #765a35;
+}
+.system-subnav button,
+.mount-subnav button,
+.forge-tabs button,
+.guild-tabs button,
+.arena-tabs button {
+  min-height: 29px !important;
+  padding: 5px 9px !important;
+  font-size: 9px !important;
+  background: #1b2230 !important;
+  border: 1px solid #433a30 !important;
+}
+.system-subnav button.active,
+.mount-subnav button.active,
+.forge-tabs button.active,
+.guild-tabs button.active,
+.arena-tabs button.active {
+  background: #6f2a17 !important;
+  border-color: #ba813a !important;
+}
+.system-subnav:after,
+.mount-subnav:after,
+.guild-tabs:after,
+.arena-tabs:after {
+  display: none;
+}
+.sylph-layout,
+.guardian-layout {
+  grid-template-columns: 250px 1fr;
+  min-height: 0;
+  height: calc(100vh - 204px);
+}
+.sylph-roster,
+.guardian-layout > aside {
+  max-height: none;
+  overflow: auto;
+}
+.sylph-roster > button,
+.guardian-layout > aside > button {
+  min-height: 48px;
+  padding: 5px;
+}
+.sylph-detail,
+.guardian-layout > section {
+  min-width: 0;
+  overflow: auto;
+}
+.stable-screen,
+.training-screen,
+.beast-soul,
+.magic-mount,
+.barracks-layout,
+.formation-screen {
+  min-height: 0;
+  height: calc(100vh - 204px);
+}
+.forge-layout {
+  height: calc(100vh - 204px);
+  grid-template-columns: 48% 52%;
+}
+.forge-items {
+  grid-template-columns: repeat(6, 58px);
+}
+.forge-items button {
+  height: 58px;
+}
+.forge-station {
+  padding: 14px;
+}
+.farm-system {
+  height: calc(100vh - 380px);
+  min-height: 320px;
+  padding: 8px 12px;
+  gap: 12px;
+}
+.ancient-tree {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  background: radial-gradient(circle, #385d2b99, #12150f 62%);
+  border: 1px solid transparent;
+  border-image: url("/assets/v33/fantasy-frame-9slice.png") 145 / 6px stretch;
+}
+.ancient-tree button {
+  width: auto;
+  margin-top: 5px;
+  padding: 6px 12px;
+  font-size: 8px;
+}
+.farm-icon {
+  display: block;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 2px;
+  background-image: url("/assets/v33/farm-icon-atlas.png");
+  background-size: 200% 200%;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 6px 7px #000);
+}
+.ancient-tree > .farm-icon {
+  width: 126px;
+  height: 126px;
+}
+.farm-icon-0 {
+  background-position: 0 0;
+}
+.farm-icon-1 {
+  background-position: 100% 0;
+}
+.farm-icon-2 {
+  background-position: 0 100%;
+}
+.farm-icon-3 {
+  background-position: 100% 100%;
+}
+.farm-plots {
+  gap: 6px;
+}
+.farm-plots article {
+  position: relative;
+  min-height: 140px;
+  padding: 7px;
+  overflow: hidden;
+  background:
+    linear-gradient(#120b0666, #120b0699),
+    url("/assets/v33/farm-dirt-tile.png") center/310px 310px;
+  border: 1px solid #76502d;
+  box-shadow:
+    inset 0 0 25px #000,
+    0 4px 10px #0008;
+}
+.farm-plots article:before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px dashed #b2793b66;
+  pointer-events: none;
+}
+.farm-plots article.growing {
+  border-color: #8fba54;
+  box-shadow:
+    inset 0 0 22px #15200b,
+    0 0 11px #7eb44766;
+}
+.farm-plots article > * {
+  position: relative;
+  z-index: 1;
+}
+.farm-plots .farm-empty {
+  display: block;
+  margin: 8px auto 13px;
+  font-style: normal;
+  font-size: 34px;
+  color: #f2d9aa;
+  filter: drop-shadow(0 5px 4px #000);
+}
+.farm-plots b {
+  font-family: "Cinzel", serif;
+  text-shadow: 0 2px 4px #000;
+}
+.farm-plots button {
+  font-size: 7px;
+  padding: 5px 7px;
+}
+.milestones {
+  display: none;
+}
+
+@media (max-width: 980px) {
+  .topbar {
+    grid-template-columns: 120px 290px 1fr auto;
+  }
+  .brand {
+    width: 115px;
+  }
+  .currencies span {
+    min-width: 66px;
+    padding: 7px 5px;
+  }
+  .main-nav {
+    width: calc(100vw - 18px);
+  }
+  .main-nav button {
+    min-width: 46px;
+  }
+  .hero-layout {
+    grid-template-columns: 45% 18% 37%;
+  }
+  .bag {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .battlefield .fighter.enemy {
+    right: 4%;
+    width: 300px;
+  }
+  .battlefield .fighter.ally {
+    left: 1%;
+    width: 220px;
+  }
+  .battlefield .battle-guardian {
+    left: 20%;
+    width: 180px;
+  }
+  .battlefield .skills button {
+    width: 54px;
+    height: 54px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .result-rays {
+    animation: none;
+  }
+}
